@@ -1,0 +1,5 @@
+// import {
+//   "tiancong1930/cnid" @lib,
+// }
+
+pkgtype(kind: "executable")
