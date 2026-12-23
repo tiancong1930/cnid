@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tiancong1930/cnid/batch"
+
+// Values
+pub fn format_record(Array[String]) -> String
+
+pub fn json_escape(StringView) -> String
+
+pub fn parse_record(StringView) -> Array[String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
