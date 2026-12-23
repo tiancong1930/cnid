@@ -1,0 +1,67 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tiancong1930/cnid/uscc"
+
+import {
+  "moonbitlang/core/debug",
+  "tiancong1930/cnid/mask",
+  "tiancong1930/cnid/region",
+}
+
+// Values
+pub fn alphabet() -> String
+
+pub fn category_name(Char, Char) -> String?
+
+pub fn char_value(Char) -> Int32?
+
+pub fn check_digit(StringView) -> Char raise UsccError
+
+pub fn complete(StringView) -> String raise UsccError
+
+pub fn default_mask_options() -> @mask.MaskOptions
+
+pub fn department_name(Char) -> String?
+
+pub fn generate(StringView, Char, Char, () -> UInt64) -> Uscc raise UsccError
+
+pub fn org_check_digit(StringView) -> Char raise UsccError
+
+pub fn org_code_valid(StringView) -> Bool
+
+pub fn parse(StringView) -> Uscc raise UsccError
+
+pub fn validate(StringView) -> Bool
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror UsccError {
+  InvalidLength(actual~ : Int32, expected~ : String)
+  InvalidCharacter(index~ : Int32, ch~ : Char)
+  InvalidRegionCode(code~ : String)
+  InvalidDepartment(code~ : Char)
+  InvalidCategory(department~ : Char, category~ : Char)
+  ChecksumMismatch(expected~ : Char, actual~ : Char)
+}
+pub fn UsccError::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Uscc {
+  code : String
+  department_code : Char
+  department : String?
+  category_code : Char
+  category : String?
+  region_code : String
+  region : @region.Region?
+  province : @region.Region?
+  org_code : String
+  org_code_valid : Bool
+  check_digit : Char
+}
+pub fn Uscc::mask(Self, options? : @mask.MaskOptions) -> String raise @mask.MaskError
+pub fn Uscc::region_label(Self) -> String
+
+// Type aliases
+
+// Traits
