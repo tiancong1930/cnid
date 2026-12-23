@@ -1,1 +1,6 @@
-
+import {
+  "tiancong1930/cnid/civil",
+  "tiancong1930/cnid/idcard",
+  "tiancong1930/cnid/mask",
+  "tiancong1930/cnid/uscc",
+}

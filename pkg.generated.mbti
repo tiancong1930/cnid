@@ -1,0 +1,57 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tiancong1930/cnid"
+
+import {
+  "moonbitlang/core/debug",
+  "tiancong1930/cnid/civil",
+  "tiancong1930/cnid/idcard",
+  "tiancong1930/cnid/mask",
+  "tiancong1930/cnid/uscc",
+}
+
+// Values
+pub fn identify(StringView, today? : @civil.CivilDate) -> DocumentKind
+
+pub fn identify_at(StringView, @civil.CivilDate) -> DocumentKind
+
+pub fn is_valid(StringView, today? : @civil.CivilDate) -> Bool
+
+pub fn is_valid_at(StringView, @civil.CivilDate) -> Bool
+
+pub fn mask(StringView, today? : @civil.CivilDate, options? : @mask.MaskOptions) -> String raise CnidError
+
+pub fn parse_document(StringView, today? : @civil.CivilDate) -> Document raise CnidError
+
+pub fn parse_document_at(StringView, @civil.CivilDate) -> Document raise CnidError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror CnidError {
+  Unrecognized(length~ : Int32)
+  Mask(@mask.MaskError)
+}
+pub fn CnidError::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Document {
+  IdCard(@idcard.IdCard)
+  Uscc(@uscc.Uscc)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DocumentKind {
+  IdCard18
+  IdCard15
+  ResidencePermitHk
+  ResidencePermitMacau
+  ResidencePermitTaiwan
+  Uscc
+  Unknown
+}
+pub fn DocumentKind::key(Self) -> String
+pub fn DocumentKind::label(Self) -> String
+
+// Type aliases
+
+// Traits
