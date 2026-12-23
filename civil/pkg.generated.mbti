@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tiancong1930/cnid/civil"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn days_in_month(Int32, Int32) -> Int32
+
+pub fn is_leap_year(Int32) -> Bool
+
+pub fn today_cst() -> CivilDate
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CivilDate {
+  year : Int32
+  month : Int32
+  day : Int32
+}
+pub fn CivilDate::compare(Self, Self) -> Int32
+pub fn CivilDate::from_days(Int32) -> Self?
+pub fn CivilDate::from_unix_millis_cst(UInt64) -> Self
+pub fn CivilDate::is_after(Self, Self) -> Bool
+pub fn CivilDate::is_before(Self, Self) -> Bool
+pub fn CivilDate::is_valid(Self) -> Bool
+pub fn CivilDate::new(Int32, Int32, Int32) -> Self?
+pub fn CivilDate::parse(StringView) -> Self?
+pub fn CivilDate::parse_compact(StringView) -> Self?
+pub fn CivilDate::to_compact(Self) -> String
+pub fn CivilDate::to_days(Self) -> Int32
+pub fn CivilDate::to_string(Self) -> String
+pub impl Compare for CivilDate
+pub impl Show for CivilDate
+
+// Type aliases
+
+// Traits
