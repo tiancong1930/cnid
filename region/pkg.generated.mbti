@@ -1,0 +1,55 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tiancong1930/cnid/region"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn children(StringView) -> Array[Region]
+
+pub fn cities(StringView) -> Array[Region]
+
+pub fn count() -> Int32
+
+pub fn counties(StringView) -> Array[Region]
+
+pub fn data_source() -> String
+
+pub fn data_version() -> String
+
+pub fn exists(StringView) -> Bool
+
+pub fn lookup(StringView) -> Region?
+
+pub fn province_of(StringView) -> Region?
+
+pub fn provinces() -> Array[Region]
+
+pub fn search(StringView, limit? : Int32) -> Array[Region]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Region {
+  code : String
+  name : String
+  level : RegionLevel
+  province_code : String
+  parent_code : String?
+}
+pub fn Region::full_name(Self) -> String
+pub fn Region::path(Self) -> Array[Self]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RegionLevel {
+  Province
+  City
+  County
+}
+pub fn RegionLevel::of_code(StringView) -> Self?
+
+// Type aliases
+
+// Traits
