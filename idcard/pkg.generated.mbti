@@ -1,0 +1,91 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tiancong1930/cnid/idcard"
+
+import {
+  "moonbitlang/core/debug",
+  "tiancong1930/cnid/civil",
+  "tiancong1930/cnid/mask",
+  "tiancong1930/cnid/region",
+}
+
+// Values
+pub fn compute_check_digit(StringView) -> Char raise IdCardError
+
+pub fn default_mask_options() -> @mask.MaskOptions
+
+pub fn from_parts(StringView, @civil.CivilDate, Int32, today? : @civil.CivilDate) -> IdCard raise IdCardError
+
+pub fn from_parts_at(StringView, @civil.CivilDate, Int32, @civil.CivilDate) -> IdCard raise IdCardError
+
+pub fn generate(StringView, @civil.CivilDate, Sex, () -> UInt64, today? : @civil.CivilDate) -> IdCard raise IdCardError
+
+pub fn parse(StringView, today? : @civil.CivilDate) -> IdCard raise IdCardError
+
+pub fn parse_at(StringView, @civil.CivilDate) -> IdCard raise IdCardError
+
+pub fn upgrade_15(StringView) -> String raise IdCardError
+
+pub fn validate(StringView, today? : @civil.CivilDate) -> Bool
+
+pub fn validate_at(StringView, @civil.CivilDate) -> Bool
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror IdCardError {
+  InvalidLength(actual~ : Int32, expected~ : String)
+  InvalidCharacter(index~ : Int32, ch~ : Char)
+  InvalidRegionCode(code~ : String)
+  InvalidBirthDate(text~ : String)
+  BirthDateInFuture(date~ : String, today~ : String)
+  InvalidSequence(sequence~ : Int32)
+  SequenceSexMismatch(sequence~ : Int32, sex~ : Sex)
+  ChecksumMismatch(expected~ : Char, actual~ : Char)
+}
+pub fn IdCardError::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct IdCard {
+  kind : IdCardKind
+  number : String
+  address_code : String
+  birth_date : @civil.CivilDate
+  sequence : Int32
+  sex : Sex
+  check_digit : Char
+  region : @region.Region?
+  province : @region.Region?
+}
+pub fn IdCard::age_on(Self, @civil.CivilDate) -> Int32?
+pub fn IdCard::is_adult_on(Self, @civil.CivilDate) -> Bool
+pub fn IdCard::mask(Self, options? : @mask.MaskOptions) -> String raise @mask.MaskError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum IdCardKind {
+  Resident18
+  Resident15
+  ResidencePermit(PermitRegion)
+}
+pub fn IdCardKind::key(Self) -> String
+pub fn IdCardKind::label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PermitRegion {
+  HongKong
+  Macau
+  Taiwan
+}
+pub fn PermitRegion::label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Sex {
+  Male
+  Female
+}
+pub fn Sex::key(Self) -> String
+pub fn Sex::label(Self) -> String
+pub fn Sex::parse(StringView) -> Self?
+
+// Type aliases
+
+// Traits
