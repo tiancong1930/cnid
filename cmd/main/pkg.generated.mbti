@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tiancong1930/cnid/cmd/main"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(@debug.Debug)
+type CliError
+
+// Types and methods
+type Parsed
+
+type Rng
+
+// Type aliases
+
+// Traits

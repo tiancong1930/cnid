@@ -1,5 +1,16 @@
-// import {
-//   "tiancong1930/cnid" @lib,
-// }
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/string",
+  "moonbitlang/async/fs",
+  "tiancong1930/cnid",
+  "tiancong1930/cnid/batch",
+  "tiancong1930/cnid/civil",
+  "tiancong1930/cnid/idcard",
+  "tiancong1930/cnid/mask",
+  "tiancong1930/cnid/region",
+  "tiancong1930/cnid/uscc",
+}
+
+supported_targets = "native"
 
 pkgtype(kind: "executable")
