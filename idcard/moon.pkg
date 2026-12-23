@@ -1,0 +1,5 @@
+import {
+  "tiancong1930/cnid/civil",
+  "tiancong1930/cnid/mask",
+  "tiancong1930/cnid/region",
+}
