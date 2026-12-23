@@ -1,16 +1,64 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "tiancong1930/cnid/batch"
 
+import {
+  "moonbitlang/core/debug",
+  "tiancong1930/cnid/civil",
+  "tiancong1930/cnid/mask",
+}
+
 // Values
+pub fn clean_idcards(StringView, Int32, has_header? : Bool, today? : @civil.CivilDate, mask_options? : @mask.MaskOptions) -> Array[IdCardBatchRow] raise @mask.MaskError
+
+pub fn clean_usccs(StringView, Int32, has_header? : Bool, mask_options? : @mask.MaskOptions) -> Array[UsccBatchRow] raise @mask.MaskError
+
 pub fn format_record(Array[String]) -> String
+
+pub fn idcard_batch_to_csv(Array[IdCardBatchRow]) -> String
+
+pub fn idcard_batch_to_jsonl(Array[IdCardBatchRow]) -> String
 
 pub fn json_escape(StringView) -> String
 
+pub fn json_string(StringView) -> String
+
 pub fn parse_record(StringView) -> Array[String]
+
+pub fn uscc_batch_to_csv(Array[UsccBatchRow]) -> String
+
+pub fn uscc_batch_to_jsonl(Array[UsccBatchRow]) -> String
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct IdCardBatchRow {
+  line : Int32
+  input : String
+  ok : Bool
+  normalized : String?
+  kind : String?
+  sex : String?
+  birth_date : String?
+  province : String?
+  region : String?
+  masked : String?
+  error : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UsccBatchRow {
+  line : Int32
+  input : String
+  ok : Bool
+  normalized : String?
+  department : String?
+  category : String?
+  region : String?
+  org_code_valid : Bool?
+  masked : String?
+  error : String?
+}
 
 // Type aliases
 
