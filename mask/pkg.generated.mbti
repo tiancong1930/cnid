@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tiancong1930/cnid/mask"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn mask_middle(StringView, MaskOptions) -> String raise MaskError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror MaskError {
+  NegativeKeep(keep_prefix~ : Int32, keep_suffix~ : Int32)
+  MaskRangeTooLarge(length~ : Int32, keep_prefix~ : Int32, keep_suffix~ : Int32)
+}
+pub fn MaskError::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct MaskOptions {
+  keep_prefix : Int32
+  keep_suffix : Int32
+  mask_char : Char
+}
+pub fn MaskOptions::check(Self, Int32) -> Unit raise MaskError
+pub fn MaskOptions::new(keep_prefix? : Int32, keep_suffix? : Int32, mask_char? : Char) -> Self
+
+// Type aliases
+
+// Traits
